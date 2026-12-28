@@ -10,7 +10,9 @@ permissions:
   contents: read
 jobs:
   build-test:
-    runs-on: macos-26
+    # macOS 26 is required by the app; Intel avoids the ARM capacity queue.
+    runs-on: macos-26-intel
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -project Bushel.xcodeproj -scheme Bushel -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test -only-testing:BushelTests
